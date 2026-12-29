@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Legal Notice &amp; Demand Letter Studio · Open MSME</title>
+  <meta name="description" content="Draft Section 138 cheque-dishonour, consumer, recovery and eviction notices from vetted templates, and keep a printable Speed Post dispatch register — free, offline, for advocates in India.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Legal Notice &amp; Demand Letter Studio · Open MSME">
+  <meta property="og:description" content="Merge party details into statutory notice templates and keep a Speed Post dispatch register. Offline, nothing leaves your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">legal notice studio</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Legal services · India</div>
+        <h1>Legal Notice &amp; Demand Letter Studio</h1>
+        <p class="lede">Merge party details into statutory notice templates — Section 138 cheque dishonour, consumer, recovery and eviction — and keep a printable Speed Post dispatch register. Everything stays in your browser.</p>
+        <div class="who">
+          <span class="pill">Solo advocates &amp; legal-process outsourcers</span>
+          <span class="pill reg">Section 138 timeline built in</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Studio sections">
+        <button role="tab" id="tab-compose" data-tab="compose" aria-selected="true" aria-controls="panel-compose" type="button">Compose notice</button>
+        <button role="tab" id="tab-register" data-tab="register" aria-selected="false" aria-controls="panel-register" tabindex="-1" type="button">Dispatch register</button>
+      </div>
+
+      <!-- ===== COMPOSE ===== -->
+      <section role="tabpanel" id="panel-compose" aria-labelledby="tab-compose">
+        <div class="cols calc">
+          <section class="card">
+            <h2>Notice details</h2>
+
+            <div class="field">
+              <label for="tpl">Notice type</label>
+              <select id="tpl">
+                <option value="s138">Cheque dishonour — Section 138, NI Act 1881</option>
+                <option value="recovery">Demand / recovery notice (civil)</option>
+                <option value="consumer">Consumer Protection Act, 2019 notice</option>
+                <option value="eviction">Notice to vacate / quit (tenancy)</option>
+              </select>
+            </div>
+
+            <h3 class="grp">Parties</h3>
+            <div class="field"><label for="advocateName">Advocate's name</label><input type="text" id="advocateName" autocomplete="off"></div>
+            <div class="field"><label for="advocateAddr">Advocate's address &amp; contact</label><textarea id="advocateAddr" rows="2"></textarea></div>
+            <div class="field"><label for="clientName">Client (on whose behalf)</label><input type="text" id="clientName" autocomplete="off"></div>
+            <div class="field"><label for="recipientName">Recipient (noticee) name</label><input type="text" id="recipientName" autocomplete="off"></div>
+            <div class="field"><label for="recipientAddr">Recipient address</label><textarea id="recipientAddr" rows="2"></textarea></div>
+            <div class="row2">
+              <div class="field"><label for="place">Place</label><input type="text" id="place" autocomplete="off"></div>
+              <div class="field"><label for="date">Notice date</label><input type="date" id="date"></div>
+            </div>
+            <div class="field"><label for="ourRef">Your reference <span class="hint">optional</span></label><input type="text" id="ourRef" autocomplete="off"></div>
+
+            <h3 class="grp" data-grp>Case details</h3>
+
+            <!-- Section 138 -->
+            <div class="row2" data-tpl="s138">
+              <div class="field"><label for="chequeNo">Cheque number</label><input type="text" id="chequeNo" autocomplete="off"></div>
+              <div class="field"><label for="chequeDate">Cheque date</label><input type="date" id="chequeDate"></div>
+            </div>
+            <div class="field" data-tpl="s138"><label for="bankName">Drawee bank</label><input type="text" id="bankName" autocomplete="off"></div>
+            <div class="row2" data-tpl="s138">
+              <div class="field"><label for="returnMemoDate">Return-memo date</label><input type="date" id="returnMemoDate"></div>
+              <div class="field"><label for="returnReason">Return reason</label><input type="text" id="returnReason" placeholder="Funds Insufficient" autocomplete="off"></div>
+            </div>
+
+            <!-- amount: s138 / recovery / consumer -->
+            <div class="field" data-tpl="s138 recovery consumer">
+              <label for="amount">Amount <span class="hint">cheque / claim</span></label>
+              <div class="inp has-pre">
+                <span class="pre">₹</span>
+                <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="1,50,000" aria-describedby="amount-err">
+              </div>
+              <small class="err" id="amount-err" aria-live="polite"></small>
+            </div>
+
+            <!-- recovery / consumer -->
+            <div class="field" data-tpl="recovery consumer"><label for="subjectMatter">What the sum is for</label><textarea id="subjectMatter" rows="2" placeholder="unpaid invoice no. … dated …"></textarea></div>
+            <div class="field" data-tpl="consumer"><label for="grievance">The grievance (deficiency / unfair practice)</label><textarea id="grievance" rows="2"></textarea></div>
+            <div class="field" data-tpl="recovery consumer"><label for="demandDays">Days to pay / comply</label><input type="number" id="demandDays" min="1" step="1" inputmode="numeric" value="15"></div>
+
+            <!-- eviction -->
+            <div class="field" data-tpl="eviction"><label for="premises">The premises</label><textarea id="premises" rows="2"></textarea></div>
+            <div class="field" data-tpl="eviction"><label for="grounds">Grounds for eviction</label><textarea id="grounds" rows="2"></textarea></div>
+            <div class="field" data-tpl="eviction"><label for="vacateDate">Vacate on or before</label><input type="date" id="vacateDate"></div>
+
+            <!-- user citation (unverified templates) -->
+            <div class="field" data-tpl="recovery consumer eviction">
+              <label for="citation">Act &amp; section relied on</label>
+              <input type="text" id="citation" autocomplete="off" placeholder="enter the Act &amp; section — verify it is current">
+              <small class="hint">Not pre-filled. You must enter and verify this — the tool will not supply a section number it has not checked.</small>
+            </div>
+          </section>
+
+          <section class="card sticky">
+            <h2>Notice preview</h2>
+            <div id="cite-badge" class="badge"></div>
+            <div id="status-line" class="statusline" aria-live="polite"></div>
+            <div id="s138-clock" class="note clock" hidden></div>
+
+            <div id="notice-sheet" class="notice-sheet" tabindex="0" role="group" aria-label="Notice preview"></div>
+
+            <div class="btnrow">
+              <button class="btn primary" id="print" type="button">Print / Save PDF</button>
+              <button class="btn ghost" id="addreg" type="button">Add to register</button>
+              <button class="btn ghost" id="reset" type="button">Reset</button>
+            </div>
+            <p class="finehint">Review every notice before serving. The draft is yours to check and sign — the tool does not make a notice valid or legally sufficient.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===== REGISTER ===== -->
+      <section role="tabpanel" id="panel-register" aria-labelledby="tab-register" hidden>
+        <div id="reg-error" class="note bad" hidden></div>
+
+        <section class="card">
+          <h2>Speed Post dispatch register</h2>
+          <p class="regintro">A local, append-only log of the notices you prepare and dispatch. Registered Post was merged into Speed Post on 1 September 2025, so dispatch by <strong>Speed Post</strong> and ask for addressee-only delivery and an acknowledgement; keep the tracking number and proof of delivery here. This register is a working aid — it does not itself prove legal service.</p>
+          <div id="reg-counts" class="counts"></div>
+        </section>
+
+        <section class="card">
+          <h3 id="reg-form-title" class="grp">Record a dispatch entry</h3>
+          <div id="correcting" class="badge warn" hidden></div>
+          <div class="row2">
+            <div class="field">
+              <label for="r-type">Notice type</label>
+              <select id="r-type">
+                <option value="Section 138 (NI Act 1881)">Section 138 (NI Act 1881)</option>
+                <option value="Demand / recovery">Demand / recovery</option>
+                <option value="Consumer Protection Act 2019">Consumer Protection Act 2019</option>
+                <option value="Notice to vacate">Notice to vacate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="r-ref">Your reference</label><input type="text" id="r-ref" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="r-recipient">Recipient name</label><input type="text" id="r-recipient" autocomplete="off"></div>
+          <div class="field"><label for="r-recipient-addr">Recipient address</label><textarea id="r-recipient-addr" rows="2"></textarea></div>
+          <div class="row2">
+            <div class="field">
+              <label for="r-mode">Mode of dispatch</label>
+              <select id="r-mode">
+                <option value="Speed Post">Speed Post</option>
+                <option value="Courier">Courier</option>
+                <option value="Email">Email</option>
+                <option value="By hand">By hand</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-status">Status</label>
+              <select id="r-status">
+                <option value="prepared">Prepared (not yet sent)</option>
+                <option value="dispatched">Dispatched</option>
+                <option value="delivered">Delivered</option>
+                <option value="returned">Returned undelivered</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="r-tracking">Tracking number</label><input type="text" id="r-tracking" autocomplete="off"></div>
+            <div class="field"><label for="r-dispatch">Dispatch date <span class="hint">as sent</span></label><input type="date" id="r-dispatch"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="r-pod">Proof-of-delivery date</label><input type="date" id="r-pod"></div>
+            <div class="field"><label for="r-remark">Remark</label><input type="text" id="r-remark" autocomplete="off"></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="reg-save" type="button">Record entry</button>
+            <button class="btn ghost" id="reg-cancel" type="button" hidden>Cancel correction</button>
+            <button class="btn ghost" id="reg-export" type="button">Export CSV</button>
+          </div>
+          <p class="finehint">Entries are append-only: nothing is edited or deleted. To fix or update an entry, use <em>Correct / update</em> on it — that records a new entry that supersedes the old one, leaving a visible trail.</p>
+        </section>
+
+        <section class="card">
+          <h3 class="grp">Entries</h3>
+          <div id="reg-list"></div>
+        </section>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Pick a notice type, fill in the parties and the facts, and the studio merges them into a clean, printable notice. The <strong>Section 138</strong> template carries a pre-verified citation and the statutory timeline; the recovery, consumer and eviction templates are structural skeletons whose Act and section you must supply and verify yourself.</p>
+        <p>For a cheque-dishonour notice the tool computes the <strong>30-day window</strong> to dispatch the notice from the bank's return-memo date, and the notice itself demands payment <strong>within 15 days of receipt</strong>. For the full case clock — the one-month window to file the complaint and the hearings that follow — use the sibling tool <a href="https://sreenivas-sadhu-prabhakara.github.io/cheque-bounce-s-138-case/">Cheque-Bounce (S.138) Case Clock</a>.</p>
+
+        <details class="assumptions">
+          <summary>Worked example (made up — do not reuse these numbers)</summary>
+          <p>A cheque no. 004521 dated 10 Nov 2026 for <strong>₹1,50,000</strong> drawn on State Bank of India is returned on 25 Nov 2026 marked "Funds Insufficient". The amount in words prints as <em>Rupees One Lakh Fifty Thousand Only</em>. The notice must be dispatched by <strong>25 Dec 2026</strong> (25 Nov + 30 days), and demands payment within 15 days of receipt. These figures are illustration only.</p>
+        </details>
+
+        <h2>Scope &amp; accuracy</h2>
+        <p>This is a drafting aid, not legal advice and not a guarantee of valid service. Only the Section 138 template's citation and timeline are pre-verified (sources in the project README, checked 22 December 2026). The other templates print the citation <em>you</em> enter — the tool never supplies an unverified section number. Confirm every citation, deadline and the current prescribed mode of service against primary sources before you serve a notice.</p>
+        <p><strong>Your data stays in this browser.</strong> Party names, addresses and the dispatch register are saved only in this browser's local storage on this device — nothing is sent anywhere, and devices do not sync. Anyone who can open this browser profile on this computer can read the register; clear it when done on a shared machine.</p>
+
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/cheque-bounce-s-138-case/">Cheque-Bounce (S.138) Case Clock</a> — the full timeline after the notice.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/msme-payment-clock-samadhaan/">MSME 45-Day Payment Clock &amp; Samadhaan Builder</a>.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/advocate-billing-rcm-correct-invoicing/">Advocate Billing with RCM-Correct Invoicing &amp; TDS</a>.</li>
+        </ul>
+
+        <div class="note">Part of <strong>Open MSME</strong> — free, open-source tools for micro and small businesses in India and the Philippines. MIT licensed.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Tool-specific layout for the Legal Notice & Demand Letter Studio.
+   Reuses the shared design system in style.css; adds only tabs, the notice
+   sheet, the dispatch-register cards and print rules. */
+
+/* tabs */
+.tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin:22px 0 0; }
+.tabs [role="tab"] {
+  font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; padding:10px 16px;
+  border:1px solid transparent; border-bottom:none; background:none; color:var(--ink-3);
+  border-radius:9px 9px 0 0; margin-bottom:-1px;
+}
+.tabs [role="tab"]:hover { color:var(--ink); }
+.tabs [role="tab"][aria-selected="true"] {
+  color:var(--tool-text); background:var(--surface); border-color:var(--line); border-bottom:1px solid var(--surface);
+}
+[role="tabpanel"] { padding-top:8px; }
+
+textarea { width:100%; font:inherit; font-size:.95rem; padding:11px 13px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); resize:vertical; }
+textarea:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+h3.grp { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin:22px 0 10px; }
+.err { display:block; color:var(--bad); font-size:.8rem; margin-top:5px; min-height:1em; }
+.finehint { font-size:.78rem; color:var(--ink-3); margin:12px 0 0; }
+
+/* badges & status */
+.badge { font-size:.82rem; border-radius:8px; padding:9px 11px; margin-bottom:10px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); }
+.badge.ok { border-left:3px solid var(--ok); }
+.badge.warn { border-left:3px solid var(--warn); color:var(--ink); }
+.statusline { font-size:.85rem; border-radius:8px; padding:9px 11px; margin-bottom:10px; }
+.statusline.ok { background:color-mix(in srgb, var(--ok) 12%, var(--surface)); color:var(--ink); }
+.statusline.bad { background:color-mix(in srgb, var(--bad) 12%, var(--surface)); color:var(--ink); border-left:3px solid var(--bad); }
+.note.clock { margin:0 0 12px; }
+.note.clock.bad { border-left-color:var(--bad); }
+.clock-warn { color:var(--bad); font-weight:600; margin-top:6px; }
+
+/* the notice sheet */
+.notice-sheet {
+  background:var(--surface); border:1px solid var(--line-2); border-radius:var(--radius);
+  padding:20px 22px; max-height:60vh; overflow:auto;
+}
+.notice-heading { text-align:center; font-size:1rem; margin:0 0 16px; text-transform:uppercase; letter-spacing:.01em; }
+.notice-sheet .np { white-space:pre-line; margin:0 0 12px; color:var(--ink); font-size:.92rem; line-height:1.6; }
+
+/* register */
+.regintro { font-size:.9rem; color:var(--ink-2); max-width:70ch; }
+.counts { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+.chip { display:flex; flex-direction:column; align-items:flex-start; background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:8px 12px; min-width:70px; }
+.chip-v { font-size:1.3rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--tool-text); }
+.chip-k { font-size:.72rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; }
+
+.regcard { border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:0 0 12px; background:var(--surface); }
+.regcard.superseded { opacity:.6; }
+.regcard-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.regseq { font-family:var(--mono); font-weight:700; color:var(--ink-2); }
+.statusbadge { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:3px 8px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink); }
+.statusbadge.s-prepared { background:var(--surface-2); }
+.statusbadge.s-dispatched { background:color-mix(in srgb, var(--tool) 16%, var(--surface)); border-color:color-mix(in srgb, var(--tool) 30%, var(--line)); }
+.statusbadge.s-delivered { background:color-mix(in srgb, var(--ok) 18%, var(--surface)); border-color:color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.statusbadge.s-returned { background:color-mix(in srgb, var(--bad) 16%, var(--surface)); border-color:color-mix(in srgb, var(--bad) 35%, var(--line)); }
+.supnote { font-size:.74rem; color:var(--bad); font-weight:600; }
+.regline { display:grid; grid-template-columns:140px 1fr; gap:8px; padding:3px 0; font-size:.86rem; }
+.rk { color:var(--ink-3); }
+.rv { color:var(--ink); white-space:pre-line; word-break:break-word; }
+.btn.small { font-size:.8rem; padding:7px 12px; margin-top:8px; }
+
+@media (max-width:520px) { .regline { grid-template-columns:1fr; gap:1px; } .rk { font-size:.76rem; } }
+
+/* print: only the composed notice sheet */
+@media print {
+  .hero, .tabs, .prose, #panel-register { display:none !important; }
+  #panel-compose .card:not(.sticky) { display:none !important; }
+  #panel-compose .card.sticky > h2, #cite-badge, #status-line, #s138-clock, .btnrow, .finehint { display:none !important; }
+  #panel-compose .card.sticky { position:static; border:none; padding:0; box-shadow:none; }
+  .cols.calc { display:block !important; }
+  .notice-sheet { border:none; max-height:none; overflow:visible; padding:0; }
+  .notice-sheet .np { font-size:1rem; }
+}
